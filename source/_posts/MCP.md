@@ -9,11 +9,12 @@ description: 基于 Spring AI 的 MCP 实践：客户端接入 stdio 与 HTTP �
 ## 参考资料
 
 - 官方文档：[Spring AI MCP Overview](https://docs.spring.io/spring-ai/reference/1.0/api/mcp/mcp-overview.html)
-- 客户端示例：[mcp-poc](https://gitee.com/kaoyajun/mcp-poc.git)
+- 客户端 + 服务端示例：[mcp-poc](https://gitee.com/kaoyajun/mcp-poc.git)
 - 服务端示例：[mcp-server-poc](https://gitee.com/kaoyajun/mcp-server-poc.git)
 
-## 示例仓库与分支
+## 在线 MCP 服务处理
 
+- 示例项目：`mcp-poc` 把客户端与服务端放在同一个工程中，可一体化运行
 - SSE：`demo` 分支
 - Streamable-HTTP：`demo-streamableHTTP` 分支
 
