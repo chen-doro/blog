@@ -54,9 +54,9 @@ description: 一张速记式的 AI 知识地图，串联机器学习、大模型
 - agent：自主规划 + 行动 + 反馈 + 调整（循环）
 - 长期记忆 + 权限 + 日志监控 + 人工审核
 
-## MCP 协议
+## [MCP 协议](/blog/2026/12/09/MCP/)
 
-- {% post_link MCP 'MCP（Model Context Protocol）协议' %} -> 外部 tool calling
+- MCP（Model Context Protocol）协议 -> 外部 tool calling
   - (application) Host：Client - Server
   - 能力：tools - resources - prompts
 
