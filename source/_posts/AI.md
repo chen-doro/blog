@@ -56,7 +56,7 @@ description: 一张速记式的 AI 知识地图，串联机器学习、大模型
 
 ## MCP 协议
 
-- MCP（Model Context Protocol）协议 -> 外部 tool calling
+- {% post_link MCP 'MCP（Model Context Protocol）协议' %} -> 外部 tool calling
   - (application) Host：Client - Server
   - 能力：tools - resources - prompts
 
@@ -97,7 +97,3 @@ description: 一张速记式的 AI 知识地图，串联机器学习、大模型
 - 模型剪枝：
   - 非结构化（稀疏计算）：单独裁减（参数 | 连接）
   - 结构化：一整块结构
-
-## 相关笔记
-
-- {% post_link MCP %}：MCP 客户端与服务端接入实践，包含 SSE、Streamable-HTTP 与自定义服务
