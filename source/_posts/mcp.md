@@ -15,8 +15,6 @@ description: Spring AI 集成 MCP 的学习笔记：MCP Client 与 MCP Server �
 
 ## **MCP Client**
 
-通过 npm 安装现成的 MCP 服务，客户端按 **依赖 -> 配置 -> 工具接入** 三步完成集成。
-
 ### **依赖**
 
 ```xml
@@ -51,6 +49,8 @@ spring:
 #            server2:
 #              url: http://localhost:8201 # 指定MCP Server服务器地址
 ```
+
+说明：`type: ASYNC` 时的 SSE 连接 `server1` 对应本地 8101 端口的 MCP Server；stdio 类型的服务（如 `itcast-mcp-server`）统一在 `mcp-servers.json` 中声明。
 
 `mcp-servers.json`（Windows 下命令写 `npx.cmd`）：
 
@@ -87,8 +87,16 @@ spring:
 对应的 npm 全局安装命令：
 
 - 控制浏览器：`npm install -g @executeautomation/playwright-mcp-server`
+
+![安装 playwright-mcp-server](/images/ai-notes/mcp-1.png)
+
 - 高德地图服务（查找 ip 所在地）：`npm install -g @amap/amap-maps-mcp-server`（[key 申请](https://lbs.amap.com/dev/key)）
+
+![安装 amap-maps-mcp-server](/images/ai-notes/mcp-2.png)
+
 - Redis 操作工具：`npm install -g @modelcontextprotocol/server-redis`
+
+![安装 server-redis](/images/ai-notes/mcp-3.png)
 
 ### **工具接入**
 
@@ -122,8 +130,6 @@ public ChatClient chatClient(ChatClient.Builder builder,
 
 ## **MCP Server**
 
-同样按 **依赖 -> 配置 -> 工具** 三步实现自己的 MCP 服务端。
-
 ### **依赖**
 
 ```xml
@@ -150,7 +156,7 @@ spring:
 
 ### **编写工具**
 
-用 `@Tool` / `@ToolParam` 声明对外提供的工具方法：
+用 `@Tool` / `@ToolParam` 声明对外提供的工具方法（配套 `dto/WeatherDTO.java` 承载返回数据）：
 
 ```java
 @Service
