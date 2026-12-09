@@ -376,3 +376,7 @@ public class McpConfig {
 ```
 
 ![Maven 打包 itcast-mcp-server 多模块工程](/images/mcp/server-package.png)
+
+## 相关笔记
+
+- {% post_link AI %}：AI 知识地图，含 Tool 调用、Agent 与 MCP 协议的位置
