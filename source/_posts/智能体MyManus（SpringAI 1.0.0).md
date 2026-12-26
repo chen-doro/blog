@@ -20,11 +20,9 @@ description: 基于 Spring AI 1.0.0 的智能体 MyManus 实战：ReAct 循环�
 
 ![网页文档：北京天安门到颐和园驾车导航路线方案，含起点终点、总距离、预计耗时与分步导航指引](/images/my-manus/demo-htmldoc.png)
 
-- 时序图源文件：[百度搜索北京明天天气-表格总结-时序图.drawio](/blog/files/my-manus/百度搜索北京明天天气-表格总结-时序图.drawio)
-
 ## 实现流程
 
-- 时序图文件：`PRD/百度搜索北京明天天气-表格总结-时序图.drawio`
+- 时序图文件：[百度搜索北京明天天气-表格总结-时序图.drawio](/blog/files/my-manus/百度搜索北京明天天气-表格总结-时序图.drawio)
 - 参与角色：用户前端（浏览器）- ReActPlanningAgent - ReActBrowserAgent - TableAgent - AI 大模型
 - 核心流程：用户发起任务 -> 规划 Agent 拆解子任务 -> 调度子 Agent 执行 -> 汇总结果并交付
 
