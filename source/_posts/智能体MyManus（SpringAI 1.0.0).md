@@ -3376,52 +3376,62 @@ public class StreamableHttpConnectionSupport {
 
 ### 阶段二：ReActPlanningAgent 初始化
 
-- 调用链（自上而下，逐层进入）：
+- 调用链（自上而下，逐层进入，注释末尾的序号对应下方过程截图）：
 
 ```text
-agent.solveTask(rawInput)                                                                                   // 入口：接收用户原始需求
-└─ this.solving = true                                                                                      // 标记[处理中]（BaseAgent）
-   └─ solve(task)                                                                                           // 交由子类实现
-      └─ reActSolve(task)                                                                                   // ReActPlanningAgent
-         ├─ this.subTaskChain.clear()                                                                       // 清空子任务链
-         ├─ this.subTaskMidResult.clear()                                                                   // 清空子任务中间结果
-         ├─ this.targetTask = task                                                                          // 记录最终目标任务
-         └─ super.reActSolve(task)                                                                          // 进入 ReAct 循环
-            ├─ this.currentStep = 1                                                                         // 初始化当前步骤
-            ├─ this.initActionMap()                                                                         // 初始化动作列表
-            │   ├─ actionRegistry.put("done", ...)                                                          // 注册内置动作 done
+agent.solveTask(rawInput)                                                                // 入口：接收用户原始需求
+└─ this.solving = true                                                                   // 标记[处理中]（BaseAgent）
+  └─ solve(task)                                                                         // 交由子类实现
+    └─ reActSolve(task)                                                                  // ReActPlanningAgent
+      ├─ this.subTaskChain.clear()                                                       // 清空子任务链
+      ├─ this.subTaskMidResult.clear()                                                   // 清空子任务中间结果
+      ├─ this.targetTask = task                                                          // 记录最终目标任务
+      └─ super.reActSolve(task)                                                          // 进入 ReAct 循环
+        ├─ this.currentStep = 1                                                          // 初始化当前步骤
+        ├─ this.initActionMap()                                                          // 初始化动作列表
+        │ ├─ actionRegistry.put("done", ...)                                             // 注册内置动作 done ①
+        │ └─ toolCallbackProvider().forEach(this::mergeByToolCallbackProvider)           // 遍历子类工具提供者
+        │   └─ mergeByToolCallbackProvider(...)                                          // 合并子类 @Tool（generateNext）
+        │     ├─ jsonObject.getByPath("inputSchema.properties.action.items.properties")  // 读取原始的工具定义
+        │     ├─ actionRegistry.put(def.name(), ...)                                     // 注册动作执行函数 ②
+        │     ├─ this.toolSchema = jsonObject.toString()                                 // 把 generateNext 的定义写回 toolSchema ③
+        │     └─ this.refreshToolDefinition()                                            // 刷新工具定义（Tool：AgentOutput） ④
+        ├─ this.addInitInput(inputList, task)                                            // 将当前任务加入到列表中
+        │ ├─ SystemMessage(promptPlanningSystem)                                         // 规划系统提示词
+        │ ├─ UserMessage(promptPlanningUserTask)                                         // 最终任务目标 + 可选 Agent 列表 ⑤
+        │ └─ UserMessage("[你的历史记忆从此处开始]")                                     // 历史记忆起点 ⑥
+        ├─ var tokenCount = new AtomicLong(0L)                                           // token 计数器
+        │ this.agentStop = false                                                         // 停止标识
+        │ this.reActConfig: maxStep = 100                                                // 最大步数
+        └─ while (!this.agentStop && this.currentStep <= this.reActConfig.getMaxStep())  // ReAct 循环，maxStep = 100
+          ├─ this.buildCurrentParse(inputList)                                           // 追加当前状态 UserMessage
+          │ └─ inputList.add(new UserMessage(this.getCurrentStatus()))                   // ReActPlanningAgent 拼接当前状态 ⑦
+          ├─ this.callingLLM(inputList, tokenCount)                                      // 调用大模型
+          │ ├─ chatOptions                                                               // internalToolExecutionEnabled = false，自行控制对 tool 的调用过程
+          │ ├─ Prompt req = new Prompt(inputList, chatOptions)                           // 构造请求 ⑧
+          │ ├─ this.chatModel().call(req)                                                // stream = false
+          │ ├─ 提取出大模型的响应内容 ⑨
+          │ └─ this.processResponse(assistantMessage, inputList)                         // 处理模型响应 ⑩
+          │   ├─ CollUtil.getFirst(assistantMessage.getToolCalls())                      // 取第一个工具调用
+          │   ├─ JSONUtil.toBean(tool.arguments(), ReActInput.class)                     // 解析为 ReActInput
+          │   └─ this.agentOutput(reActInput, inputList, assistantMessage)               // 执行动作并重建历史消息列表
+          │     ├─ log.info("previous goal / memory / thinking")                         // 打印状态 ⑪
+          │     ├─ this.messageSession.sendMessage("[name]thinking")                     // 推送前端 ⑫
+          │     ├─ reActInput.getAction()                                                // 取出本轮动作列表 ⑬
+          │     ├─ actionRegistry.get(actName).apply(...)                                // 顺序执行动作列表
+          │     │   generateNext -> this.subTaskChain.add(subTaskNode);                  // 将子任务加入到任务链中 ⑭⑮
+          │     ├─ this.isStatusSignificantChanged()                                     // 状态显著变化才截断后续动作（规划 Agent 恒返回 true）
+          │     │   log.info("📃 obs:{}", actionResult);                                  // 打印本轮观察结果 ⑯
+          │     ├─ inputList.remove(inputList.size() - 1)                                // 删除状态 UserMessage
+          │     ├─ inputList.add(assistantMessage)                                       // 追加模型响应 ⑰
+          │     ├─ inputList.add(toolResponseMessage)                                    // 追加工具响应 success ⑱
+          │     └─ inputList.add(new UserMessage(...))                                   // 追加观察："思路'...'的行动结果如下" ⑲⑳
+          ├─ log.info("step:{},tokenCount:{}")                                           // 打印本轮步骤与累计 token ㉑
+          └─ this.currentStep++                                                          // currentStep = 2，进入下一步
+        ├─ if (this.currentStep >= this.reActConfig.getMaxStep() && !this.agentStop)     // 达到 maxStep 仍未 done：追加 UserMessage 强制 done
+        └─ return finalResult                                                            // done 动作写入 finalResult
+    └─ finally { this.solving = false; }                                                 // BaseAgent：复位处理中标记
 ```
-
-![调试：actionRegistry 已注册内置动作 done](/images/my-manus/flow-04.png)
-
-```text
-            │   └─ toolCallbackProvider().forEach(this::mergeByToolCallbackProvider)                        // 遍历子类工具提供者
-            │       └─ mergeByToolCallbackProvider(...)                                                     // 合并子类 @Tool（generateNext）
-            │           ├─ jsonObject.getByPath("inputSchema.properties.action.items.properties")           // 读取原始的工具定义
-            │           ├─ actionRegistry.put(def.name(), ...)                                              // 注册动作执行函数
-```
-
-![调试：actionEntry 合并后包含 done 与 generateNext](/images/my-manus/flow-05.png)
-
-```text
-            │           ├─ this.toolSchema = jsonObject.toString()                                          // 把 generateNext 的定义写回 toolSchema
-```
-
-![调试：合并 generateNext 后的 toolSchema](/images/my-manus/flow-06.png)
-
-```text
-            │           └─ this.refreshToolDefinition()                                                     // 刷新工具定义（Tool：AgentOutput）
-```
-
-![调试：刷新后的工具定义 AgentOutput](/images/my-manus/flow-07.png)
-
-```text
-            ├─ this.addInitInput(inputList, task)                                                           // 将当前任务加入到列表中
-            │   ├─ SystemMessage(promptPlanningSystem)                                                      // 规划系统提示词
-            │   ├─ UserMessage(promptPlanningUserTask)                                                      // 最终任务目标 + 可选 Agent 列表
-```
-
-![调试：规划 Agent 初始化的 SystemMessage 与 UserMessage](/images/my-manus/flow-08.png)
 
 - 该 UserMessage 的完整内容：
 
@@ -3431,23 +3441,6 @@ content='你的最终任务目标是: """使用百度搜索北京明天的天气
 当最终任务目标完成后，使用done操作来结束规划，否则按照预定逻辑继续执行
 '
 ```
-
-```text
-            │   └─ UserMessage("[你的历史记忆从此处开始]")                                                  // 历史记忆起点
-```
-
-![调试：addInitInput 追加历史记忆起点](/images/my-manus/flow-09.png)
-
-```text
-            ├─ var tokenCount = new AtomicLong(0L)                                                          // token 计数器
-            │   this.agentStop = false                                                                      // 停止标识
-            │   this.reActConfig: maxStep = 100                                                             // 最大步数
-            └─ while (!this.agentStop && this.currentStep <= this.reActConfig.getMaxStep())                 // ReAct 循环，maxStep = 100
-                ├─ this.buildCurrentParse(inputList)                                                        // 追加当前状态 UserMessage
-                │   └─ inputList.add(new UserMessage(this.getCurrentStatus()))                              // ReActPlanningAgent 拼接当前状态
-```
-
-![调试：buildCurrentParse 追加当前状态 UserMessage](/images/my-manus/flow-10.png)
 
 - 当前状态 UserMessage 的完整内容：
 
@@ -3466,145 +3459,145 @@ UserMessage{content='[任务历史记忆到此结束]
 ', properties={messageType=USER}, messageType=USER}
 ```
 
-```text
-                ├─ this.callingLLM(inputList, tokenCount)                                                   // 调用大模型
-                │   ├─ chatOptions                                                                          // internalToolExecutionEnabled = false，自行控制对 tool 的调用过程
-                │   ├─ Prompt req = new Prompt(inputList, chatOptions)                                      // 构造请求
-```
+- 过程截图：
 
-![调试：构造的 Prompt 与 chatOptions（internalToolExecutionEnabled = false）](/images/my-manus/flow-11.png)
+- ① 调试：actionRegistry 已注册内置动作 done
 
-```text
-                │   ├─ this.chatModel().call(req)                                                           // stream = false
-                │   ├─ 提取出大模型的响应内容
-```
+![① 调试：actionRegistry 已注册内置动作 done](/images/my-manus/flow-04.png)
 
-![调试：chatModel.call 返回的大模型响应](/images/my-manus/flow-12.png)
+- ② 调试：actionEntry 合并后包含 done 与 generateNext
 
-```text
-                │   └─ this.processResponse(assistantMessage, inputList)                                    // 处理模型响应
-```
+![② 调试：actionEntry 合并后包含 done 与 generateNext](/images/my-manus/flow-05.png)
 
-![调试：processResponse 解析出的工具调用](/images/my-manus/flow-13.png)
+- ③ 调试：合并 generateNext 后的 toolSchema
 
-```text
-                │       ├─ CollUtil.getFirst(assistantMessage.getToolCalls())                               // 取第一个工具调用
-                │       ├─ JSONUtil.toBean(tool.arguments(), ReActInput.class)                              // 解析为 ReActInput
-                │       └─ this.agentOutput(reActInput, inputList, assistantMessage)                        // 执行动作并重建历史消息列表
-                │           ├─ log.info("previous goal / memory / thinking")                                // 打印状态
-```
+![③ 调试：合并 generateNext 后的 toolSchema](/images/my-manus/flow-06.png)
 
-![调试：ReActInput 的 previous goal / memory / thinking](/images/my-manus/flow-14.png)
+- ④ 调试：刷新后的工具定义 AgentOutput
 
-```text
-                │           ├─ this.messageSession.sendMessage("[name]thinking")                            // 推送前端
-```
+![④ 调试：刷新后的工具定义 AgentOutput](/images/my-manus/flow-07.png)
 
-![调试：推送前端前的 thinking 消息](/images/my-manus/flow-15.png)
+- ⑤ 调试：规划 Agent 初始化的 SystemMessage 与 UserMessage
 
-```text
-                │           ├─ reActInput.getAction()                                                       // 取出本轮动作列表
-```
+![⑤ 调试：规划 Agent 初始化的 SystemMessage 与 UserMessage](/images/my-manus/flow-08.png)
 
-![调试：reActInput.getAction 取出的动作列表](/images/my-manus/flow-16.png)
+- ⑥ 调试：addInitInput 追加历史记忆起点
 
-```text
-                │           ├─ actionRegistry.get(actName).apply(...)                                       // 顺序执行动作列表
-                │           │      generateNext -> this.subTaskChain.add(subTaskNode);                      // 将子任务加入到任务链中
-```
+![⑥ 调试：addInitInput 追加历史记忆起点](/images/my-manus/flow-09.png)
 
-![调试：SubTaskNode（BrowserAgent 子任务，maxStep=12）](/images/my-manus/flow-17.png)
+- ⑦ 调试：buildCurrentParse 追加当前状态 UserMessage
 
-![调试：generateNext 动作的入参与返回](/images/my-manus/flow-18.png)
+![⑦ 调试：buildCurrentParse 追加当前状态 UserMessage](/images/my-manus/flow-10.png)
 
-```text
-                │           ├─ this.isStatusSignificantChanged()                                            // 状态显著变化才截断后续动作（规划 Agent 恒返回 true）
-                │           │      log.info("📃 obs:{}", actionResult);                                      // 打印本轮观察结果
-```
+- ⑧ 调试：构造的 Prompt 与 chatOptions（internalToolExecutionEnabled = false）
 
-![调试：状态显著变化截断后续动作后的观察结果](/images/my-manus/flow-19.png)
+![⑧ 调试：构造的 Prompt 与 chatOptions（internalToolExecutionEnabled = false）](/images/my-manus/flow-11.png)
 
-```text
-                │           ├─ inputList.remove(inputList.size() - 1)                                       // 删除状态 UserMessage
-                │           ├─ inputList.add(assistantMessage)                                              // 追加模型响应
-```
+- ⑨ 调试：chatModel.call 返回的大模型响应
 
-![调试：重建历史消息时删除状态并追加模型响应](/images/my-manus/flow-20.png)
+![⑨ 调试：chatModel.call 返回的大模型响应](/images/my-manus/flow-12.png)
 
-```text
-                │           ├─ inputList.add(toolResponseMessage)                                           // 追加工具响应 success
-```
+- ⑩ 调试：processResponse 解析出的工具调用
 
-![调试：追加 ToolResponseMessage 工具响应 success](/images/my-manus/flow-21.png)
+![⑩ 调试：processResponse 解析出的工具调用](/images/my-manus/flow-13.png)
 
-```text
-                │           └─ inputList.add(new UserMessage(...))                                          // 追加观察："思路'...'的行动结果如下"
-```
+- ⑪ 调试：ReActInput 的 previous goal / memory / thinking
 
-![调试：追加观察结果 UserMessage](/images/my-manus/flow-22.png)
+![⑪ 调试：ReActInput 的 previous goal / memory / thinking](/images/my-manus/flow-14.png)
 
-![调试：重建后的 inputList 历史消息列表](/images/my-manus/flow-23.png)
+- ⑫ 调试：推送前端前的 thinking 消息
 
-```text
-                ├─ log.info("step:{},tokenCount:{}")                                                        // 打印本轮步骤与累计 token
-```
+![⑫ 调试：推送前端前的 thinking 消息](/images/my-manus/flow-15.png)
 
-![调试：本轮步骤与累计 token 日志](/images/my-manus/flow-24.png)
+- ⑬ 调试：reActInput.getAction 取出的动作列表
 
-```text
-                └─ this.currentStep++                                                                       // currentStep = 2，进入下一步
-            ├─ if (this.currentStep >= this.reActConfig.getMaxStep() && !this.agentStop)                    // 达到 maxStep 仍未 done：追加 UserMessage 强制 done
-            └─ return finalResult                                                                           // done 动作写入 finalResult
-      └─ finally { this.solving = false; }                                                                  // BaseAgent：复位处理中标记
-```
+![⑬ 调试：reActInput.getAction 取出的动作列表](/images/my-manus/flow-16.png)
+
+- ⑭ 调试：SubTaskNode（BrowserAgent 子任务，maxStep=12）
+
+![⑭ 调试：SubTaskNode（BrowserAgent 子任务，maxStep=12）](/images/my-manus/flow-17.png)
+
+- ⑮ 调试：generateNext 动作的入参与返回
+
+![⑮ 调试：generateNext 动作的入参与返回](/images/my-manus/flow-18.png)
+
+- ⑯ 调试：状态显著变化截断后续动作后的观察结果
+
+![⑯ 调试：状态显著变化截断后续动作后的观察结果](/images/my-manus/flow-19.png)
+
+- ⑰ 调试：重建历史消息时删除状态并追加模型响应
+
+![⑰ 调试：重建历史消息时删除状态并追加模型响应](/images/my-manus/flow-20.png)
+
+- ⑱ 调试：追加 ToolResponseMessage 工具响应 success
+
+![⑱ 调试：追加 ToolResponseMessage 工具响应 success](/images/my-manus/flow-21.png)
+
+- ⑲ 调试：追加观察结果 UserMessage
+
+![⑲ 调试：追加观察结果 UserMessage](/images/my-manus/flow-22.png)
+
+- ⑳ 调试：重建后的 inputList 历史消息列表
+
+![⑳ 调试：重建后的 inputList 历史消息列表](/images/my-manus/flow-23.png)
+
+- ㉑ 调试：本轮步骤与累计 token 日志
+
+![㉑ 调试：本轮步骤与累计 token 日志](/images/my-manus/flow-24.png)
 
 ### 阶段三：执行子任务 1 —— ReActBrowserAgent：百度搜索北京明天的天气
 
-```text
-while (!this.agentStop && this.currentStep <= this.reActConfig.getMaxStep())                                // 第 2 轮：currentStep = 2
-├─ this.buildCurrentParse(inputList)                                                                        // 追加当前状态 UserMessage
-│   └─ this.getCurrentStatus()                                                                              // ReActPlanningAgent
-│       ├─ this.subTaskChain                                                                                // 取子任务链末尾节点（BrowserAgent）
-│       ├─ this.taskMerging(targetTask, originalTask, subTaskMidResult)                                     // 合并最终任务 + 子任务 + 上下文
-```
-
-![调试：taskMerging 合并最终任务、子任务与上下文](/images/my-manus/flow-25.png)
+- 调用链（自上而下，逐层进入，注释末尾的序号对应下方过程截图）：
 
 ```text
-│       ├─ AgentFactory.getAgent(AgentTypeEnum.agentNameOf(last.getAgent()))                                // 查找子 Agent：BrowserAgent
-│       ├─ agentFunction.apply(super.messageSession)                                                        // 创建 ReActBrowserAgent
-│       ├─ base.resetReActConfig(c -> c.setMaxStep(last.getMaxStep()))                                      // 子任务最大步数 maxStep = 8
-│       ├─ agent.solveTask(subTaskWithCtx)                                                                  // BaseAgent：solving = true → solve(task)
-│       │   └─ reActSolve(task)                                                                             // ReActBrowserAgent
-│       │       └─ playwrightManagement.browserContextOperation(...)                                        // 启动 Chromium 持久化上下文（非无头）
-│       │           └─ runWithContext(task, browserContext)                                                 // 在浏览器上下文中执行
-│       │               ├─ playwrightComponentFactory.pageSession(ctx)                                      // 创建 PageSession
-│       │               ├─ super.reActSolve(task)                                                           // ReActBaseAgent：浏览器 Agent 的 ReAct 循环
-│       │               │   ├─ this.currentStep = 1                                                         // 浏览器 Agent 步骤从 1 开始
-│       │               │   ├─ this.initActionMap()                                                         // 初始化动作列表
-│       │               │   │   ├─ actionRegistry.put("done", ...)                                          // 注册内置动作 done
-│       │               │   │   └─ ToolCallbacks.from(this.pageSession)                                     // 注册浏览器动作（goToUrl / clickElement / extractContent …）
-```
-
-![调试：浏览器 Agent 注册动作（goToUrl / clickElement / extractContent 等）](/images/my-manus/flow-26.png)
-
-```text
-│       │               │   ├─ this.addInitInput(inputList, task)                                           // 浏览器系统提示词 + 合并子任务 + One-Shot 示例
-```
-
-![调试：浏览器 Agent 初始化的 SystemMessage 与 UserMessage](/images/my-manus/flow-27.png)
-
-```text
-│       │               │   ├─ while (!this.agentStop && this.currentStep <= maxStep)                       // 浏览器 ReAct 循环
-│       │               │   │   ├─ step 1 (currentStep = 1)                                                 // 第 1 步
-│       │               │   │   │   ├─ this.buildCurrentParse(inputList)                                    // 追加页面状态 UserMessage
-│       │               │   │   │   │   └─ this.getCurrentStatus()                                          // ReActBrowserAgent
-│       │               │   │   │   │       ├─ this.pageSession.clearFlag()                                 // 清空导航 / 新页面 / 切 tab 标志
-│       │               │   │   │   │       └─ this.pageSession.getCurrentPageStatus(currentStep, maxStep)  // 采集页面状态
-│       │               │   │   │   │           ├─ this.reAnalyze()                                         // refreshPageInfo + removeAnalyzeContainer + buildDomTree.js
-│       │               │   │   │   │           ├─ fromAllElementByTree(rootId)                             // 生成可交互元素树文本
-│       │               │   │   │   │           ├─ this.getScrollInfo()                                     // 滚动信息
-│       │               │   │   │   │           └─ StrUtil.format(promptPageStatus, params)                 // 渲染页面状态
+while (!this.agentStop && this.currentStep <= this.reActConfig.getMaxStep())          // 第 2 轮：currentStep = 2
+├─ this.buildCurrentParse(inputList)                                                  // 追加当前状态 UserMessage
+│ └─ this.getCurrentStatus()                                                          // ReActPlanningAgent
+│   ├─ this.subTaskChain                                                              // 取子任务链末尾节点（BrowserAgent）
+│   ├─ this.taskMerging(targetTask, originalTask, subTaskMidResult)                   // 合并最终任务 + 子任务 + 上下文 ①
+│   ├─ AgentFactory.getAgent(AgentTypeEnum.agentNameOf(last.getAgent()))              // 查找子 Agent：BrowserAgent
+│   ├─ agentFunction.apply(super.messageSession)                                      // 创建 ReActBrowserAgent
+│   ├─ base.resetReActConfig(c -> c.setMaxStep(last.getMaxStep()))                    // 子任务最大步数 maxStep = 8
+│   ├─ agent.solveTask(subTaskWithCtx)                                                // BaseAgent：solving = true → solve(task)
+│   │ └─ reActSolve(task)                                                             // ReActBrowserAgent
+│   │   └─ playwrightManagement.browserContextOperation(...)                          // 启动 Chromium 持久化上下文（非无头）
+│   │     └─ runWithContext(task, browserContext)                                     // 在浏览器上下文中执行
+│   │       ├─ playwrightComponentFactory.pageSession(ctx)                            // 创建 PageSession
+│   │       ├─ super.reActSolve(task)                                                 // ReActBaseAgent：浏览器 Agent 的 ReAct 循环
+│   │       │ ├─ this.currentStep = 1                                                 // 浏览器 Agent 步骤从 1 开始
+│   │       │ ├─ this.initActionMap()                                                 // 初始化动作列表
+│   │       │ │ ├─ actionRegistry.put("done", ...)                                    // 注册内置动作 done
+│   │       │ │ └─ ToolCallbacks.from(this.pageSession)                               // 注册浏览器动作（goToUrl / clickElement / extractContent …） ②
+│   │       │ ├─ this.addInitInput(inputList, task)                                   // 浏览器系统提示词 + 合并子任务 + One-Shot 示例 ③
+│   │       │ ├─ while (!this.agentStop && this.currentStep <= maxStep)               // 浏览器 ReAct 循环
+│   │       │ │ ├─ step 1 (currentStep = 1)                                           // 第 1 步
+│   │       │ │ │ ├─ this.buildCurrentParse(inputList)                                // 追加页面状态 UserMessage
+│   │       │ │ │ │ └─ this.getCurrentStatus()                                        // ReActBrowserAgent
+│   │       │ │ │ │   ├─ this.pageSession.clearFlag()                                 // 清空导航 / 新页面 / 切 tab 标志
+│   │       │ │ │ │   └─ this.pageSession.getCurrentPageStatus(currentStep, maxStep)  // 采集页面状态
+│   │       │ │ │ │     ├─ this.reAnalyze()                                           // refreshPageInfo + removeAnalyzeContainer + buildDomTree.js
+│   │       │ │ │ │     ├─ fromAllElementByTree(rootId)                               // 生成可交互元素树文本
+│   │       │ │ │ │     ├─ this.getScrollInfo()                                       // 滚动信息
+│   │       │ │ │ │     └─ StrUtil.format(promptPageStatus, params)                   // 渲染页面状态 ④
+│   │       │ │ │ ├─ this.callingLLM(inputList, tokenCount)                           // 决策下一步浏览器动作 ⑤
+│   │       │ │ │ │ └─ this.agentOutput(...)                                          // 执行动作并重建历史
+│   │       │ │ │ │   ├─ actionRegistry.get("goToUrl").apply(...)                     // 第 1 步：打开百度搜索结果页 ⑥
+│   │       │ │ ├─ step 2 (currentStep = 2)                                           // 第 2 步
+│   │       │ │ │ ├─ this.buildCurrentParse(inputList)                                // 追加页面状态 UserMessage
+│   │       │ │ │ │ └─ this.getCurrentStatus()                                        // 渲染百度搜索结果页元素树 ⑦
+│   │       │ │ │ ├─ this.callingLLM(inputList, tokenCount)                           // 决策：clickElement(index = 73)
+│   │       │ │ │ │ └─ this.agentOutput(...)                                          // 执行动作并重建历史 ⑧
+│   │       │ │ │ │   ├─ actionRegistry.get("clickElement").apply(...)                // 点击进入中国天气网（新页面）
+│   │       │ │ │ │   └─ inputList.remove / inputList.add(...)                        // 重建历史消息 ⑨
+│   │       │ │ ├─ ...                                                                // 第 3 步及之后省略：extractContent 抽取核实数据 → done 返回完整天气数据 ⑩
+│   │       │ │ └─ this.currentStep++                                                 // 浏览器步骤递增
+│   │       │ └─ return finalResult                                                   // 浏览器 Agent 的 done 文本
+│   │       └─ this.pageSession.cleanUp()                                             // 关闭本次打开的页面
+│   │         （BaseAgent.solveTask 的 finally：this.solving = false）                // 复位处理中标记
+│   ├─ last.setResultStep(base.getCurrentStep())                                      // 记录子任务实际步数 resultStep = 4
+│   ├─ subTaskMidResult.put(originalTask, result)                                     // 保存子任务中间结果
+│   ├─ last.setResult(result)                                                         // 回写子任务结果 ⑪
+│   └─ StrUtil.format(promptPlanningStatus, params)                                   // 渲染规划 Agent 当前状态 ⑫
 ```
 
 - 页面状态 UserMessage 的完整内容：
@@ -3630,81 +3623,72 @@ Sun Dec 20 23:31:12 CST 2026
 ', properties={messageType=USER}, messageType=USER}
 ```
 
-![调试：页面状态 UserMessage 渲染结果](/images/my-manus/flow-28.png)
+- 过程截图：
 
-```text
-│       │               │   │   │   ├─ this.callingLLM(inputList, tokenCount)                               // 决策下一步浏览器动作
-```
+- ① 调试：taskMerging 合并最终任务、子任务与上下文
 
-![调试：浏览器 Agent 调用大模型决策下一步动作](/images/my-manus/flow-29.png)
+![① 调试：taskMerging 合并最终任务、子任务与上下文](/images/my-manus/flow-25.png)
 
-```text
-│       │               │   │   │   │   └─ this.agentOutput(...)                                            // 执行动作并重建历史
-│       │               │   │   │   │       ├─ actionRegistry.get("goToUrl").apply(...)                     // 第 1 步：打开百度搜索结果页
-```
+- ② 调试：浏览器 Agent 注册动作（goToUrl / clickElement / extractContent 等）
 
-![调试：actionRegistry 执行 goToUrl 打开百度搜索结果页](/images/my-manus/flow-30.png)
+![② 调试：浏览器 Agent 注册动作（goToUrl / clickElement / extractContent 等）](/images/my-manus/flow-26.png)
 
-```text
-│       │               │   │   ├─ step 2 (currentStep = 2)                                                 // 第 2 步
-│       │               │   │   │   ├─ this.buildCurrentParse(inputList)                                    // 追加页面状态 UserMessage
-│       │               │   │   │   │   └─ this.getCurrentStatus()                                          // 渲染百度搜索结果页元素树
-```
+- ③ 调试：浏览器 Agent 初始化的 SystemMessage 与 UserMessage
 
-![调试：第 2 步渲染的百度搜索结果页元素树](/images/my-manus/flow-31.png)
+![③ 调试：浏览器 Agent 初始化的 SystemMessage 与 UserMessage](/images/my-manus/flow-27.png)
 
-```text
-│       │               │   │   │   ├─ this.callingLLM(inputList, tokenCount)                               // 决策：clickElement(index = 73)
-│       │               │   │   │   │   └─ this.agentOutput(...)                                            // 执行动作并重建历史
-```
+- ④ 调试：页面状态 UserMessage 渲染结果
 
-![调试：浏览器 Agent 决策 clickElement(index = 73)](/images/my-manus/flow-32.png)
+![④ 调试：页面状态 UserMessage 渲染结果](/images/my-manus/flow-28.png)
 
-```text
-│       │               │   │   │   │       ├─ actionRegistry.get("clickElement").apply(...)                // 点击进入中国天气网（新页面）
-│       │               │   │   │   │       └─ inputList.remove / inputList.add(...)                        // 重建历史消息
-```
+- ⑤ 调试：浏览器 Agent 调用大模型决策下一步动作
 
-![调试：clickElement 执行后重建历史消息](/images/my-manus/flow-33.png)
+![⑤ 调试：浏览器 Agent 调用大模型决策下一步动作](/images/my-manus/flow-29.png)
 
-```text
-│       │               │   │   ├─ ...                                                                      // 第 3 步及之后省略：extractContent 抽取核实数据 → done 返回完整天气数据
-```
+- ⑥ 调试：actionRegistry 执行 goToUrl 打开百度搜索结果页
 
-![前端对话：ReActBrowserAgent 推理过程与 ReActPlanningAgent 接手](/images/my-manus/flow-34.png)
+![⑥ 调试：actionRegistry 执行 goToUrl 打开百度搜索结果页](/images/my-manus/flow-30.png)
 
-```text
-│       │               │   │   └─ this.currentStep++                                                       // 浏览器步骤递增
-│       │               │   └─ return finalResult                                                           // 浏览器 Agent 的 done 文本
-│       │               └─ this.pageSession.cleanUp()                                                       // 关闭本次打开的页面
-│       │                   （BaseAgent.solveTask 的 finally：this.solving = false）                        // 复位处理中标记
-│       ├─ last.setResultStep(base.getCurrentStep())                                                        // 记录子任务实际步数 resultStep = 4
-│       ├─ subTaskMidResult.put(originalTask, result)                                                       // 保存子任务中间结果
-│       ├─ last.setResult(result)                                                                           // 回写子任务结果
-```
+- ⑦ 调试：第 2 步渲染的百度搜索结果页元素树
 
-![调试：浏览器子任务开始前的 inputList 历史消息](/images/my-manus/flow-35.png)
+![⑦ 调试：第 2 步渲染的百度搜索结果页元素树](/images/my-manus/flow-31.png)
 
-```text
-│       └─ StrUtil.format(promptPlanningStatus, params)                                                     // 渲染规划 Agent 当前状态
-```
+- ⑧ 调试：浏览器 Agent 决策 clickElement(index = 73)
 
-![调试：规划 Agent 渲染的当前状态（含 resultStep:4 与浏览器结果）](/images/my-manus/flow-36.png)
+![⑧ 调试：浏览器 Agent 决策 clickElement(index = 73)](/images/my-manus/flow-32.png)
+
+- ⑨ 调试：clickElement 执行后重建历史消息
+
+![⑨ 调试：clickElement 执行后重建历史消息](/images/my-manus/flow-33.png)
+
+- ⑩ 前端对话：ReActBrowserAgent 推理过程与 ReActPlanningAgent 接手
+
+![⑩ 前端对话：ReActBrowserAgent 推理过程与 ReActPlanningAgent 接手](/images/my-manus/flow-34.png)
+
+- ⑪ 调试：浏览器子任务开始前的 inputList 历史消息
+
+![⑪ 调试：浏览器子任务开始前的 inputList 历史消息](/images/my-manus/flow-35.png)
+
+- ⑫ 调试：规划 Agent 渲染的当前状态（含 resultStep:4 与浏览器结果）
+
+![⑫ 调试：规划 Agent 渲染的当前状态（含 resultStep:4 与浏览器结果）](/images/my-manus/flow-36.png)
 
 ### 阶段四：执行子任务 2 —— ChartAgent：图表总结
 
+- 调用链：
+
 ```text
-agent.solveTask(subTaskWithCtx)                                                                             // 规划 Agent 第 3 轮 getCurrentStatus() 中调度第 2 个子任务
-├─ this.solving = true                                                                                      // BaseAgent：标记处理中
-└─ solve(task)                                                                                              // ChartAgent
-   ├─ promptManagement.getPrompt(Constant.Prompts.CHART)                                                    // 读取 promptChart.txt
-   ├─ StrUtil.format(prompt, params)                                                                        // 填充 {task}
-   ├─ this.chatModel.call(prompt)                                                                           // 一次性调用大模型生成 HTML 源码
-   ├─ fileStorageService.saveFile(StrUtil.utf8Bytes(html))                                                  // 写入 data/{uuid}
-   ├─ fileStorageService.generateDownloadUrl("chart.html", uuid)                                            // 生成下载地址
-   ├─ this.messageSession.sendMessage(DialogMessageDTO)                                                     // 推送"[ChartAgent]文件生成" + fileUrl
-   └─ return "[ChartAgent] open url / download url"                                                         // 回到规划 Agent
-      └─ last.setResult(result) / subTaskMidResult.put(originalTask, result)                                // 写回子任务链与中间结果
+agent.solveTask(subTaskWithCtx)                                             // 规划 Agent 第 3 轮 getCurrentStatus() 中调度第 2 个子任务
+├─ this.solving = true                                                      // BaseAgent：标记处理中
+└─ solve(task)                                                              // ChartAgent
+  ├─ promptManagement.getPrompt(Constant.Prompts.CHART)                     // 读取 promptChart.txt
+  ├─ StrUtil.format(prompt, params)                                         // 填充 {task}
+  ├─ this.chatModel.call(prompt)                                            // 一次性调用大模型生成 HTML 源码
+  ├─ fileStorageService.saveFile(StrUtil.utf8Bytes(html))                   // 写入 data/{uuid}
+  ├─ fileStorageService.generateDownloadUrl("chart.html", uuid)             // 生成下载地址
+  ├─ this.messageSession.sendMessage(DialogMessageDTO)                      // 推送"[ChartAgent]文件生成" + fileUrl
+  └─ return "[ChartAgent] open url / download url"                          // 回到规划 Agent
+    └─ last.setResult(result) / subTaskMidResult.put(originalTask, result)  // 写回子任务链与中间结果
 ```
 
 ### 阶段五：`done` 汇总交付
