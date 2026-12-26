@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>北京天安门到颐和园驾车导航路线</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(145deg,#e6ecf2 0%,#f6f8fa 100%);color:#1f2933;padding:30px 15px;line-height:1.6}
+.page{max-width:1080px;margin:0 auto}
+.header{text-align:center;margin-bottom:28px;padding:38px 30px 32px;background:linear-gradient(135deg,#0b2545,#1a73e8);border-radius:20px;color:#fff;box-shadow:0 10px 35px rgba(26,115,232,.35)}
+.header .route-icon{font-size:3rem;margin-bottom:8px}
+.header h1{font-size:2.1rem;font-weight:800;letter-spacing:2px}
+.header .subtitle{font-size:.95rem;opacity:.9;letter-spacing:6px;margin-top:6px}
+.overview{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.route-point{flex:1;min-width:240px;max-width:360px;background:#fff;border-radius:16px;padding:22px 24px;box-shadow:0 4px 14px rgba(0,0,0,.07);border-left:5px solid #1a73e8}
+.route-point.end{border-left-color:#f29900}
+.route-point .rp-label{font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:#6b7a8d;font-weight:600}
+.route-point .rp-name{font-size:1.5rem;font-weight:700;color:#0f2b5b;margin:4px 0 2px}
+.route-point .rp-addr{font-size:.9rem;color:#5a6877}
+.route-point .rp-coord{font-size:.82rem;color:#8a97a5;margin-top:8px;font-family:"SF Mono","Cascadia Code",Consolas,"Courier New",monospace}
+.route-point .rp-poi{font-size:.78rem;color:#a1aeba;margin-top:4px}
+.route-arrow{font-size:2.2rem;color:#1a73e8;font-weight:800;padding:0 6px}
+.stats{display:flex;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.stat-card{flex:1;min-width:140px;background:#fff;border-radius:16px;padding:20px 16px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.07);transition:transform .2s ease}
+.stat-card:hover{transform:translateY(-3px)}
+.stat-value{font-size:2rem;font-weight:800;color:#0b2545;line-height:1.2}
+.stat-value small{font-size:1.1rem;font-weight:600}
+.stat-label{font-size:.85rem;color:#6b7a8d;margin-top:4px;font-weight:500}
+.section-title{font-size:1.4rem;font-weight:700;color:#0b2545;margin:34px 0 16px;padding-left:14px;border-left:5px solid #1a73e8}
+.section-subtitle{font-size:.9rem;color:#6b7a8d;margin:-10px 0 18px 19px}
+.timeline-card{background:#fff;border-radius:18px;padding:28px 24px;box-shadow:0 4px 16px rgba(0,0,0,.07)}
+.step-item{display:flex;gap:16px;position:relative;padding-bottom:10px}
+.step-item::before{content:'';position:absolute;left:22px;top:48px;bottom:6px;width:3px;background:#dfe8f2}
+.step-item:last-child::before{display:none}
+.step-index{width:44px;height:44px;min-width:44px;border-radius:50%;background:linear-gradient(135deg,#1a73e8,#0b2545);color:#fff;font-weight:700;font-size:1rem;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 3px 10px rgba(26,115,232,.35)}
+.step-content{flex:1;background:#f7f9fc;border-radius:12px;padding:12px 16px;margin-bottom:8px;border:1px solid #edf1f5}
+.step-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:8px;flex-wrap:wrap}
+.action{font-size:.76rem;font-weight:600;padding:3px 12px;border-radius:20px;color:#fff;letter-spacing:.3px;display:inline-block}
+.action-left{background:#1a73e8}
+.action-right{background:#f29900}
+.action-straight{background:#0f9d58}
+.action-slight-left{background:#8e24aa}
+.action-slight-right{background:#8e24aa}
+.action-arrive{background:#e63946}
+.duration{font-size:.8rem;color:#6b7a8d;font-weight:600;background:#e9eef3;padding:2px 10px;border-radius:12px}
+.step-text{font-size:.95rem;color:#29343f}
+.step-text b{color:#0b2545;font-weight:600}
+.step-text .via{color:#5a6877;font-size:.88rem}
+.chain-card{background:#fff;border-radius:18px;padding:26px 24px;box-shadow:0 4px 16px rgba(0,0,0,.07)}
+.road-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.road-chip{background:#eaf1fb;border:1px solid #cfe0f7;color:#0b2545;padding:6px 14px;border-radius:20px;font-weight:600;font-size:.88rem;white-space:nowrap}
+.road-arrow{color:#1a73e8;font-weight:700;font-size:1.1rem}
+.flow-card{background:#fff;border-radius:18px;padding:26px 24px;box-shadow:0 4px 16px rgba(0,0,0,.07)}
+.turn-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.turn-node{background:#f7f9fc;border:2px solid #1a73e8;border-radius:14px;padding:10px 18px;font-weight:600;font-size:.9rem;color:#0b2545;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.turn-node.start{background:#0b2545;color:#fff;border-color:#0b2545}
+.turn-node.end{background:#e63946;color:#fff;border-color:#e63946}
+.turn-arrow{color:#1a73e8;font-weight:700;font-size:1.3rem}
+.footer{margin-top:42px;text-align:center;font-size:.8rem;color:#8a97a5;padding:14px 0 6px;border-top:1px solid #dde6ee}
+@media(max-width:640px){body{padding:16px 10px}.header h1{font-size:1.5rem}.overview{flex-direction:column;align-items:stretch}.route-arrow{transform:rotate(90deg);padding:10px 0}.timeline-card{padding:18px 14px}.step-content{padding:10px 12px}.road-chip{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <div class="route-icon">🚗</div>
+    <h1>北京天安门 → 颐和园</h1>
+    <div class="subtitle">驾车导航路线方案</div>
+  </div>
+
+  <div class="overview">
+    <div class="route-point">
+      <div class="rp-label">起点</div>
+      <div class="rp-name">天安门</div>
+      <div class="rp-addr">长安街北侧</div>
+      <div class="rp-coord">116.397463, 39.909187</div>
+      <div class="rp-poi">POI ID：B000A60DA1</div>
+    </div>
+    <div class="route-arrow">➜</div>
+    <div class="route-point end">
+      <div class="rp-label">终点</div>
+      <div class="rp-name">颐和园</div>
+      <div class="rp-addr">新建宫门路19号</div>
+      <div class="rp-coord">116.275179, 39.999617</div>
+      <div class="rp-poi">POI ID：B000A7O1CU</div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-value">25.601<small> 公里</small></div>
+      <div class="stat-label">总距离 · 25601米</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">58.2<small> 分钟</small></div>
+      <div class="stat-label">预计耗时 · 3492秒</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">20</div>
+      <div class="stat-label">导航步骤</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">分步导航指引</h2>
+  <div class="section-subtitle">以下驾驶指引按实际行驶顺序排列</div>
+  <div class="timeline-card">
+
+    <div class="step-item">
+      <div class="step-index">1</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-left">左转</span><span class="duration">76 秒</span></div>
+        <div class="step-text">向北行驶 <b>396米</b></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-index">2</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-right">右转</span><span class="duration">35 秒</span></div>
+        <div class="step-text">沿<b>东华门路</b>向西行驶 <b>80米</b></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-index">3</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-left">左转</span><span class="duration">204 秒</span></div>
+        <div class="step-text">向西北行驶 <b>538米</b></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-index">4</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-left">左转</span><span class="duration">33 秒</span></div>
+        <div class="step-text">沿<b>西华门大街</b>向西行驶 <b>105米</b></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-index">5</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-right">右转</span><span class="duration">126 秒</span></div>
+        <div class="step-text">沿<b>南长街</b>向南行驶 <b>806米</b></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-index">6</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-straight">靠右行驶</span><span class="duration">527 秒</span></div>
+        <div class="step-text">沿<b>西长安街</b><span class="via">（途经复兴门内大街、复兴门外大街）</span>向西行驶 <b>4.2千米</b></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-index">7</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-right">右转进入主路</span><span class="duration">689 秒</span></div>
+        <div class="step-text">沿<b>复兴门外大街</b><span class="via">（途经复兴路）</span>向西行驶 <b>5.8千米</b></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-index">8</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-slight-left">左前进入主路</span><span class="duration">74 秒</span></div>
+        <div class="step-text">沿<b>西四环中路辅路</b>向北行驶 <b>709米</b></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-index">9</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-slight-right">右前进入匝道</span><span class="duration">341 秒</span></div>
+        <div class="step-text">沿<b>西四环中路入口</b><span class="via">（途经西四环中路、西四环北路）</span>向北行驶 <b>5.8千米</b></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-index">10</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-slight-right">右前进入右转专用道</span><span class="duration">289 秒</span></div>
+        <div class="step-text">沿<b>四海桥</b><span class="via">（途经北坞村路）</span>向西北行驶 <b>2.8千米</b></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-index">11</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-right">右转</span><span class="duration">15 秒</span></div>
+        <div class="step-text">沿<b>北坞村路</b>向西北行驶 <b>120米</b></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-index">12</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-right">右转</span><span class="duration">123 秒</span></div>
+        <div class="step-text">沿<b>颐和园西门路</b>向东北行驶 <b>877米</b></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-index">13</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-left">左转</span><span class="duration">26 秒</span></div>
+        <div class="step-text">向东南行驶 <b>94米</b></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-index">14</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-slight-right">向右前方</span><span class="duration">344 秒</span></div>
+        <div class="step-text">向北行驶 <b>1.2千米</b></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-index">15</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-left">左转</span><span class="duration">130 秒</span></div>
+        <div class="step-text">向东南行驶 <b>378米</b></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-index">16</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-right">右转</span><span class="duration">325 秒</span></div>
+        <div class="step-text">向北行驶 <b>893米</b></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-index">17</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-slight-left">向左前方</span><span class="duration">54 秒</span></div>
+        <div class="step-text">向东行驶 <b>101米</b></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-index">18</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-right">右转</span><span class="duration">23 秒</span></div>
+        <div class="step-text">向东行驶 <b>39米</b></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-index">19</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-left">左转</span><span class="duration">21 秒</span></div>
+        <div class="step-text">向南行驶 <b>143米</b></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-index">20</div>
+      <div class="step-content">
+        <div class="step-top"><span class="action action-arrive">到达目的地</span><span class="duration">37 秒</span></div>
+        <div class="step-text">向东行驶 <b>535米</b> <span class="via">到达颐和园</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <h2 class="section-title">途经道路汇总</h2>
+  <div class="chain-card">
+    <div class="road-chain">
+      <span class="road-chip">东华门路</span><span class="road-arrow">→</span>
+      <span class="road-chip">西华门大街</span><span class="road-arrow">→</span>
+      <span class="road-chip">南长街</span><span class="road-arrow">→</span>
+      <span class="road-chip">西长安街</span><span class="road-arrow">→</span>
+      <span class="road-chip">复兴门内大街</span><span class="road-arrow">→</span>
+      <span class="road-chip">复兴门外大街</span><span class="road-arrow">→</span>
+      <span class="road-chip">复兴路</span><span class="road-arrow">→</span>
+      <span class="road-chip">西四环中路</span><span class="road-arrow">→</span>
+      <span class="road-chip">西四环北路</span><span class="road-arrow">→</span>
+      <span class="road-chip">四海桥</span><span class="road-arrow">→</span>
+      <span class="road-chip">北坞村路</span><span class="road-arrow">→</span>
+      <span class="road-chip">颐和园西门路</span>
+    </div>
+  </div>
+
+  <h2 class="section-title">主要转弯/转换节点</h2>
+  <div class="flow-card">
+    <div class="turn-flow">
+      <div class="turn-node start">天安门出发</div>
+      <span class="turn-arrow">→</span>
+      <div class="turn-node">南长街右转<br>进入西长安街</div>
+      <span class="turn-arrow">→</span>
+      <div class="turn-node">复兴路</div>
+      <span class="turn-arrow">→</span>
+      <div class="turn-node">西四环<br>（向北）</div>
+      <span class="turn-arrow">→</span>
+      <div class="turn-node">四海桥<br>（北坞村路）</div>
+      <span class="turn-arrow">→</span>
+      <div class="turn-node">颐和园西门路</div>
+      <span class="turn-arrow">→</span>
+      <div class="turn-node end">到达颐和园</div>
+    </div>
+  </div>
+
+  <div class="footer">路线数据基于高德地图驾车路径规划与POI检索结果生成</div>
+</div>
+</body>
+</html>

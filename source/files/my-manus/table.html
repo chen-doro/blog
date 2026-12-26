@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>北京2026年12月26日天气预报</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            margin: 20px;
+            background: #f5f7fa;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        button {
+            margin: 10px 0;
+            padding: 8px 16px;
+            background: #1e88e5;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #1565c0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #e3f2fd;
+            color: #1a237e;
+            font-weight: bold;
+        }
+        .summary-table td:first-child {
+            font-weight: bold;
+            background-color: #f0f4ff;
+            width: 180px;
+        }
+        .hourly-table tr:nth-child(even),
+        .summary-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>北京 2026年12月26日（明天）天气预报</h1>
+        <button type="button" onclick="exportExcel()">导出为Excel</button>
+
+        <h2>一、天气概况</h2>
+        <table class="summary-table" id="summaryTable">
+            <thead>
+                <tr>
+                    <th>项目</th>
+                    <th>详情</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>日期</td>
+                    <td>2026年12月26日（明天）</td>
+                </tr>
+                <tr>
+                    <td>天气状况</td>
+                    <td>晴转多云</td>
+                </tr>
+                <tr>
+                    <td>最高气温</td>
+                    <td>-2℃</td>
+                </tr>
+                <tr>
+                    <td>最低气温</td>
+                    <td>-11℃</td>
+                </tr>
+                <tr>
+                    <td>风力风向</td>
+                    <td>西北风 2级</td>
+                </tr>
+                <tr>
+                    <td>湿度</td>
+                    <td>56%</td>
+                </tr>
+                <tr>
+                    <td>空气质量</td>
+                    <td>优</td>
+                </tr>
+                <tr>
+                    <td>日出时间</td>
+                    <td>06:21</td>
+                </tr>
+                <tr>
+                    <td>日落时间</td>
+                    <td>17:40</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>二、24小时逐时天气</h2>
+        <table class="hourly-table" id="hourlyTable">
+            <thead>
+                <tr>
+                    <th>时间</th>
+                    <th>天气</th>
+                    <th>气温</th>
+                    <th>空气质量</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>00点</td><td>晴</td><td>-11℃</td><td>优</td></tr>
+                <tr><td>01点</td><td>晴</td><td>-11℃</td><td>优</td></tr>
+                <tr><td>02点</td><td>晴</td><td>-11℃</td><td>优</td></tr>
+                <tr><td>03点</td><td>晴</td><td>-11℃</td><td>优</td></tr>
+                <tr><td>04点</td><td>晴</td><td>-11℃</td><td>优</td></tr>
+                <tr><td>05点</td><td>晴</td><td>-11℃</td><td>优</td></tr>
+                <tr><td>06点</td><td>晴</td><td>-11℃</td><td>优</td></tr>
+                <tr><td>07点</td><td>晴</td><td>-10℃</td><td>优</td></tr>
+                <tr><td>08点</td><td>晴</td><td>-10℃</td><td>优</td></tr>
+                <tr><td>09点</td><td>晴</td><td>-7℃</td><td>优</td></tr>
+                <tr><td>10点</td><td>晴</td><td>-5℃</td><td>优</td></tr>
+                <tr><td>11点</td><td>晴</td><td>-2℃</td><td>优</td></tr>
+                <tr><td>12点</td><td>晴</td><td>-2℃</td><td>优</td></tr>
+                <tr><td>13点</td><td>晴</td><td>-2℃</td><td>优</td></tr>
+                <tr><td>14点</td><td>晴</td><td>-2℃</td><td>优</td></tr>
+                <tr><td>15点</td><td>晴</td><td>-3℃</td><td>优</td></tr>
+                <tr><td>16点</td><td>晴</td><td>-3℃</td><td>优</td></tr>
+                <tr><td>17点</td><td>晴</td><td>-3℃</td><td>优</td></tr>
+                <tr><td>18点</td><td>晴</td><td>-4℃</td><td>优</td></tr>
+                <tr><td>19点</td><td>晴</td><td>-4℃</td><td>优</td></tr>
+                <tr><td>20点</td><td>晴</td><td>-4℃</td><td>优</td></tr>
+                <tr><td>21点</td><td>晴</td><td>-7℃</td><td>优</td></tr>
+                <tr><td>22点</td><td>晴</td><td>-7℃</td><td>优</td></tr>
+                <tr><td>23点</td><td>晴</td><td>-7℃</td><td>优</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script src="https://cdn.bootcdn.net/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        function exportExcel() {
+            var wb = XLSX.utils.book_new();
+            var ws1 = XLSX.utils.table_to_sheet(document.getElementById('summaryTable'));
+            var ws2 = XLSX.utils.table_to_sheet(document.getElementById('hourlyTable'));
+            XLSX.utils.book_append_sheet(wb, ws1, '天气概况');
+            XLSX.utils.book_append_sheet(wb, ws2, '24小时天气');
+            XLSX.writeFile(wb, '北京2026年12月26日天气预报.xlsx');
+        }
+    </script>
+</body>
+</html>

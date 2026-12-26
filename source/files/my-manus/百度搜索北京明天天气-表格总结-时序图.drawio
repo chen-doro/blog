@@ -1,0 +1,623 @@
+<mxfile host="Electron" agent="draw.io MCP (@drawio/mcp)">
+  <diagram id="my-manus-baidu-weather-flow" name="百度搜索天气-表格总结时序图">
+    <mxGraphModel dx="1307" dy="822" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3340" pageHeight="1676" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="life-F" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=8 5;html=1;strokeColor=#8c8c8c;strokeWidth=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="82" as="sourcePoint" />
+            <mxPoint x="130" y="1578" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="life-P" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=8 5;html=1;strokeColor=#8c8c8c;strokeWidth=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="820" y="82" as="sourcePoint" />
+            <mxPoint x="820" y="1578" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="life-B" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=8 5;html=1;strokeColor=#8c8c8c;strokeWidth=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1680" y="82" as="sourcePoint" />
+            <mxPoint x="1680" y="1578" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="life-T" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=8 5;html=1;strokeColor=#8c8c8c;strokeWidth=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2880" y="82" as="sourcePoint" />
+            <mxPoint x="2880" y="1578" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="life-AI" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=8 5;html=1;strokeColor=#8c8c8c;strokeWidth=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="3190" y="82" as="sourcePoint" />
+            <mxPoint x="3190" y="1578" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bar-P" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="1428" width="12" x="814" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="bar-B" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="914" width="12" x="1674" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="bar-T" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="182" width="12" x="2874" y="1218" as="geometry" />
+        </mxCell>
+        <mxCell id="head-F" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.2;fontSize=14;fontStyle=1;verticalAlign=middle;align=center;fontColor=#1a1a1a;" value="用户端（前端）" vertex="1">
+          <mxGeometry height="62" width="190" x="35" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="foot-F" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef3fb;strokeColor=#6c8ebf;strokeWidth=1.2;fontSize=13;fontStyle=1;verticalAlign=middle;align=center;fontColor=#1a1a1a;" value="用户端（前端）&lt;br&gt;&lt;span style=&quot;font-size:10px;font-weight:normal;color:#3b4a5f&quot;&gt;Dialog.vue @localhost:5173&lt;/span&gt;" vertex="1">
+          <mxGeometry height="62" width="190" x="35" y="1578" as="geometry" />
+        </mxCell>
+        <mxCell id="head-P" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.2;fontSize=14;fontStyle=1;verticalAlign=middle;align=center;fontColor=#1a1a1a;" value="ReActPlanningAgent&lt;br&gt;&lt;span style=&quot;font-size:11px;font-weight:normal;color:#3b4a5f&quot;&gt;任务规划智能体&lt;/span&gt;" vertex="1">
+          <mxGeometry height="62" width="240" x="700" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="foot-P" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef3fb;strokeColor=#6c8ebf;strokeWidth=1.2;fontSize=13;fontStyle=1;verticalAlign=middle;align=center;fontColor=#1a1a1a;" value="ReActPlanningAgent&lt;br&gt;&lt;span style=&quot;font-size:11px;font-weight:normal;color:#3b4a5f&quot;&gt;任务规划智能体&lt;/span&gt;" vertex="1">
+          <mxGeometry height="62" width="240" x="700" y="1578" as="geometry" />
+        </mxCell>
+        <mxCell id="head-B" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.2;fontSize=14;fontStyle=1;verticalAlign=middle;align=center;fontColor=#1a1a1a;" value="ReActBrowserAgent&lt;br&gt;&lt;span style=&quot;font-size:11px;font-weight:normal;color:#3b4a5f&quot;&gt;浏览器智能体 · Playwright&lt;/span&gt;" vertex="1">
+          <mxGeometry height="62" width="270" x="1545" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="foot-B" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef3fb;strokeColor=#6c8ebf;strokeWidth=1.2;fontSize=13;fontStyle=1;verticalAlign=middle;align=center;fontColor=#1a1a1a;" value="ReActBrowserAgent&lt;br&gt;&lt;span style=&quot;font-size:11px;font-weight:normal;color:#3b4a5f&quot;&gt;浏览器智能体 · Playwright&lt;/span&gt;" vertex="1">
+          <mxGeometry height="62" width="270" x="1545" y="1578" as="geometry" />
+        </mxCell>
+        <mxCell id="head-T" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.2;fontSize=14;fontStyle=1;verticalAlign=middle;align=center;fontColor=#1a1a1a;" value="TableAgent&lt;br&gt;&lt;span style=&quot;font-size:11px;font-weight:normal;color:#3b4a5f&quot;&gt;表格智能体&lt;/span&gt;" vertex="1">
+          <mxGeometry height="62" width="220" x="2770" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="foot-T" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef3fb;strokeColor=#6c8ebf;strokeWidth=1.2;fontSize=13;fontStyle=1;verticalAlign=middle;align=center;fontColor=#1a1a1a;" value="TableAgent&lt;br&gt;&lt;span style=&quot;font-size:11px;font-weight:normal;color:#3b4a5f&quot;&gt;表格智能体&lt;/span&gt;" vertex="1">
+          <mxGeometry height="62" width="220" x="2770" y="1578" as="geometry" />
+        </mxCell>
+        <mxCell id="head-AI" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.2;fontSize=14;fontStyle=1;verticalAlign=middle;align=center;fontColor=#1a1a1a;" value="AI大模型&lt;br&gt;&lt;span style=&quot;font-size:11px;font-weight:normal;color:#3b4a5f&quot;&gt;deepseek-v4.1-flash&lt;/span&gt;" vertex="1">
+          <mxGeometry height="62" width="240" x="3070" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="foot-AI" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef3fb;strokeColor=#6c8ebf;strokeWidth=1.2;fontSize=13;fontStyle=1;verticalAlign=middle;align=center;fontColor=#1a1a1a;" value="AI大模型&lt;br&gt;&lt;span style=&quot;font-size:11px;font-weight:normal;color:#3b4a5f&quot;&gt;deepseek-v4.1-flash&lt;/span&gt;" vertex="1">
+          <mxGeometry height="62" width="240" x="3070" y="1578" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="128" as="sourcePoint" />
+            <mxPoint x="814" y="128" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m1-l" connectable="0" parent="m1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;1&lt;/b&gt; 发送需求：「使用百度搜索北京明天的天气，使用表格进行总结」" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="826" y="156" as="sourcePoint" />
+            <mxPoint x="3190" y="156" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2-l" connectable="0" parent="m2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;2&lt;/b&gt; 请求大模型，进行推理分析（toolChoice=AgentOutput，工具：generateNext / done）" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="272" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m3" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="3190" y="184" as="sourcePoint" />
+            <mxPoint x="826" y="184" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m3-l" connectable="0" parent="m3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;3&lt;/b&gt; 生成规划结果：action=[generateNext(agent=BrowserAgent, maxStep=6)]" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="272" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m4" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="814" y="212" as="sourcePoint" />
+            <mxPoint x="130" y="212" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m4-l" connectable="0" parent="m4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;4&lt;/b&gt; [ReActPlanningAgent]先由 BrowserAgent 用百度搜索北京明天天气，再用 TableAgent 汇总表格" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="826" y="240" as="sourcePoint" />
+            <mxPoint x="1674" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5-l" connectable="0" parent="m5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;5&lt;/b&gt; 控制浏览器，按步执行（AgentFactory 创建 BrowserAgent，resetReActConfig(maxStep=6)，solveTask 合并上下文子任务）" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m6" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1686" y="268" as="sourcePoint" />
+            <mxPoint x="3190" y="268" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m6-l" connectable="0" parent="m6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;6&lt;/b&gt; 第1步：请求大模型（toolChoice=AgentOutput，工具：goToUrl / inputText / clickElement / extractContent / switchTab / wait / scrollUp / scrollDown / done），该如何操作" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-158" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m7" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="3190" y="296" as="sourcePoint" />
+            <mxPoint x="1686" y="296" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m7-l" connectable="0" parent="m7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;7&lt;/b&gt; 生成动作：goToUrl（打开百度首页）" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-158" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m8" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1674" y="324" as="sourcePoint" />
+            <mxPoint x="130" y="324" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m8-l" connectable="0" parent="m8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;8&lt;/b&gt; [ReActBrowserAgent]当前为空白页，先打开百度首页" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-430" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self9" edge="1" parent="1" style="rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#222222;strokeWidth=1.3;edgeStyle=none;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1728" y="342" />
+              <mxPoint x="1728" y="362" />
+            </Array>
+            <mxPoint x="1686" y="342" as="sourcePoint" />
+            <mxPoint x="1686" y="362" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self9-t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#111111;lineHeight=1.3;" value="&lt;b&gt;9&lt;/b&gt; 执行动作 goToUrl（Playwright 打开百度首页）" vertex="1">
+          <mxGeometry height="22" width="650" x="1736" y="341" as="geometry" />
+        </mxCell>
+        <mxCell id="m10" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1686" y="390" as="sourcePoint" />
+            <mxPoint x="3190" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m10-l" connectable="0" parent="m10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;10&lt;/b&gt; 第2步：请求大模型，该如何操作" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-158" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m11" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="3190" y="418" as="sourcePoint" />
+            <mxPoint x="1686" y="418" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m11-l" connectable="0" parent="m11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;11&lt;/b&gt; 生成动作：inputText(text=&amp;quot;北京明天天气&amp;quot;)、clickElement（批量动作）" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-158" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m12" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1674" y="446" as="sourcePoint" />
+            <mxPoint x="130" y="446" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m12-l" connectable="0" parent="m12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;12&lt;/b&gt; [ReActBrowserAgent]搜索框输入“北京明天天气”，点击百度一下" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-430" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self13" edge="1" parent="1" style="rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#222222;strokeWidth=1.3;edgeStyle=none;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1728" y="464" />
+              <mxPoint x="1728" y="484" />
+            </Array>
+            <mxPoint x="1686" y="464" as="sourcePoint" />
+            <mxPoint x="1686" y="484" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self13-t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#111111;lineHeight=1.3;" value="&lt;b&gt;13&lt;/b&gt; 执行动作 inputText → clickElement（页面显著变化时截断后续动作）" vertex="1">
+          <mxGeometry height="22" width="650" x="1736" y="463" as="geometry" />
+        </mxCell>
+        <mxCell id="m14" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1686" y="512" as="sourcePoint" />
+            <mxPoint x="3190" y="512" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m14-l" connectable="0" parent="m14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;14&lt;/b&gt; 第3步：请求大模型，该如何操作" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-158" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m15" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="3190" y="540" as="sourcePoint" />
+            <mxPoint x="1686" y="540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m15-l" connectable="0" parent="m15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;15&lt;/b&gt; 生成动作：extractContent（提取更多页面内容确认空气质量）" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-158" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m16" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1674" y="568" as="sourcePoint" />
+            <mxPoint x="130" y="568" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m16-l" connectable="0" parent="m16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;16&lt;/b&gt; [ReActBrowserAgent]结果页已有明天天气摘要，需提取更多内容确认空气质量" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-430" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self17" edge="1" parent="1" style="rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#222222;strokeWidth=1.3;edgeStyle=none;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1728" y="586" />
+              <mxPoint x="1728" y="606" />
+            </Array>
+            <mxPoint x="1686" y="586" as="sourcePoint" />
+            <mxPoint x="1686" y="606" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self17-t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#111111;lineHeight=1.3;" value="&lt;b&gt;17&lt;/b&gt; 执行动作 extractContent（`PageContentExtractService`）" vertex="1">
+          <mxGeometry height="22" width="650" x="1736" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="m18" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1686" y="634" as="sourcePoint" />
+            <mxPoint x="3190" y="634" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m18-l" connectable="0" parent="m18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;18&lt;/b&gt; 第4步：请求大模型，该如何操作" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-158" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m19" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="3190" y="662" as="sourcePoint" />
+            <mxPoint x="1686" y="662" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m19-l" connectable="0" parent="m19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;19&lt;/b&gt; 生成动作：clickElement（点击 2345 天气王链接）" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-158" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m20" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1674" y="690" as="sourcePoint" />
+            <mxPoint x="130" y="690" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m20-l" connectable="0" parent="m20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;20&lt;/b&gt; [ReActBrowserAgent]点击 2345 天气王链接，查看明天详细预报" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-430" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self21" edge="1" parent="1" style="rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#222222;strokeWidth=1.3;edgeStyle=none;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1728" y="708" />
+              <mxPoint x="1728" y="728" />
+            </Array>
+            <mxPoint x="1686" y="708" as="sourcePoint" />
+            <mxPoint x="1686" y="728" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self21-t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#111111;lineHeight=1.3;" value="&lt;b&gt;21&lt;/b&gt; 执行动作 clickElement → 导航至 2345 天气王北京页" vertex="1">
+          <mxGeometry height="22" width="650" x="1736" y="707" as="geometry" />
+        </mxCell>
+        <mxCell id="m22" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1686" y="756" as="sourcePoint" />
+            <mxPoint x="3190" y="756" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m22-l" connectable="0" parent="m22" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;22&lt;/b&gt; 第5步：请求大模型，该如何操作" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-158" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m23" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="3190" y="784" as="sourcePoint" />
+            <mxPoint x="1686" y="784" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m23-l" connectable="0" parent="m23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;23&lt;/b&gt; 生成动作：clickElement（查看明天 12/26 详细预报）" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-158" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m24" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1674" y="812" as="sourcePoint" />
+            <mxPoint x="130" y="812" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m24-l" connectable="0" parent="m24" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;24&lt;/b&gt; [ReActBrowserAgent]在 2345 天气王北京页点击明天 12/26" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-430" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self25" edge="1" parent="1" style="rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#222222;strokeWidth=1.3;edgeStyle=none;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1728" y="830" />
+              <mxPoint x="1728" y="850" />
+            </Array>
+            <mxPoint x="1686" y="830" as="sourcePoint" />
+            <mxPoint x="1686" y="850" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self25-t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#111111;lineHeight=1.3;" value="&lt;b&gt;25&lt;/b&gt; 执行动作 clickElement → 进入 12/26 详细预报页" vertex="1">
+          <mxGeometry height="22" width="650" x="1736" y="829" as="geometry" />
+        </mxCell>
+        <mxCell id="m26" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1686" y="878" as="sourcePoint" />
+            <mxPoint x="3190" y="878" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m26-l" connectable="0" parent="m26" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;26&lt;/b&gt; 第6步：请求大模型，该如何操作" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-158" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m27" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="3190" y="906" as="sourcePoint" />
+            <mxPoint x="1686" y="906" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m27-l" connectable="0" parent="m27" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;27&lt;/b&gt; 生成动作：extractContent（核实明日白天/夜间温度、风力、空气质量）" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-158" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m28" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1674" y="934" as="sourcePoint" />
+            <mxPoint x="130" y="934" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m28-l" connectable="0" parent="m28" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;28&lt;/b&gt; [ReActBrowserAgent]页面顶部数据与小时预报矛盾，需提取内容核实" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-430" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self29" edge="1" parent="1" style="rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#222222;strokeWidth=1.3;edgeStyle=none;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1728" y="952" />
+              <mxPoint x="1728" y="972" />
+            </Array>
+            <mxPoint x="1686" y="952" as="sourcePoint" />
+            <mxPoint x="1686" y="972" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self29-t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#111111;lineHeight=1.3;" value="&lt;b&gt;29&lt;/b&gt; 执行动作 extractContent" vertex="1">
+          <mxGeometry height="22" width="650" x="1736" y="951" as="geometry" />
+        </mxCell>
+        <mxCell id="m30" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1686" y="1000" as="sourcePoint" />
+            <mxPoint x="3190" y="1000" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m30-l" connectable="0" parent="m30" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;30&lt;/b&gt; 已达到 maxStep=6 限制：追加 UserMessage，请求大模型立即使用 done 返回截至目前的全部工作成果" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-158" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m31" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="3190" y="1028" as="sourcePoint" />
+            <mxPoint x="1686" y="1028" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m31-l" connectable="0" parent="m31" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;31&lt;/b&gt; 生成动作：done（返回天气数据、数据冲突与未完成事项说明）" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-158" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m32" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1674" y="1056" as="sourcePoint" />
+            <mxPoint x="130" y="1056" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m32-l" connectable="0" parent="m32" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;32&lt;/b&gt; [ReActBrowserAgent]已达最大步数，立即用 done 返回已有成果" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-430" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self33" edge="1" parent="1" style="rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#222222;strokeWidth=1.3;edgeStyle=none;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1728" y="1074" />
+              <mxPoint x="1728" y="1094" />
+            </Array>
+            <mxPoint x="1686" y="1074" as="sourcePoint" />
+            <mxPoint x="1686" y="1094" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self33-t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#111111;lineHeight=1.3;" value="&lt;b&gt;33&lt;/b&gt; 执行动作 done（记录 finalResult）" vertex="1">
+          <mxGeometry height="22" width="650" x="1736" y="1073" as="geometry" />
+        </mxCell>
+        <mxCell id="m34" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1674" y="1122" as="sourcePoint" />
+            <mxPoint x="826" y="1122" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m34-l" connectable="0" parent="m34" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;34&lt;/b&gt; 返回子任务结果（ReActBrowserAgent的 done.text：北京明天天气数据与数据冲突说明）" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m35" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="826" y="1150" as="sourcePoint" />
+            <mxPoint x="3190" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m35-l" connectable="0" parent="m35" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;35&lt;/b&gt; 结合上面的结果，再次请求大模型，进行推理分析" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="272" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m36" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="3190" y="1178" as="sourcePoint" />
+            <mxPoint x="826" y="1178" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m36-l" connectable="0" parent="m36" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;36&lt;/b&gt; 生成规划结果：action=[generateNext(agent=TableAgent)]" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="272" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m37" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="814" y="1206" as="sourcePoint" />
+            <mxPoint x="130" y="1206" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m37-l" connectable="0" parent="m37" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;37&lt;/b&gt; [ReActPlanningAgent]第一步已完成，交给 TableAgent 用表格总结天气数据" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m38" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="826" y="1234" as="sourcePoint" />
+            <mxPoint x="2874" y="1234" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m38-l" connectable="0" parent="m38" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;38&lt;/b&gt; 生成表格任务：solveTask(合并上下文子任务)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="430" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m39" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2886" y="1262" as="sourcePoint" />
+            <mxPoint x="3190" y="1262" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m39-l" connectable="0" parent="m39" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;39&lt;/b&gt; 请求大模型生成 table.html 内容" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m40" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="3190" y="1290" as="sourcePoint" />
+            <mxPoint x="2886" y="1290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m40-l" connectable="0" parent="m40" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;40&lt;/b&gt; 返回 HTML 表格内容（天气总结表格）" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self41" edge="1" parent="1" style="rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#222222;strokeWidth=1.3;edgeStyle=none;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2832" y="1308" />
+              <mxPoint x="2832" y="1328" />
+            </Array>
+            <mxPoint x="2874" y="1308" as="sourcePoint" />
+            <mxPoint x="2874" y="1328" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self41-t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#111111;lineHeight=1.3;" value="&lt;b&gt;41&lt;/b&gt; 执行 FileStorageService.saveFile → data；generateOpenUrl / generateDownloadUrl" vertex="1">
+          <mxGeometry height="22" width="436" x="2400" y="1307" as="geometry" />
+        </mxCell>
+        <mxCell id="m42" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2874" y="1356" as="sourcePoint" />
+            <mxPoint x="130" y="1356" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m42-l" connectable="0" parent="m42" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;42&lt;/b&gt; [TableAgent]文件生成" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m43" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2874" y="1384" as="sourcePoint" />
+            <mxPoint x="826" y="1384" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m43-l" connectable="0" parent="m43" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;43&lt;/b&gt; 返回子任务结果：生成可打开的url:；生成的可下载url:;" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="430" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m44" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="826" y="1412" as="sourcePoint" />
+            <mxPoint x="3190" y="1412" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m44-l" connectable="0" parent="m44" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;44&lt;/b&gt; 结合上面的结果，再次请求大模型，进行推理分析" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="272" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m45" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="3190" y="1440" as="sourcePoint" />
+            <mxPoint x="826" y="1440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m45-l" connectable="0" parent="m45" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;45&lt;/b&gt; 生成规划结果：action=[done(text=最终结果)]" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="272" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m46" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="814" y="1468" as="sourcePoint" />
+            <mxPoint x="130" y="1468" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m46-l" connectable="0" parent="m46" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;46&lt;/b&gt; [ReActPlanningAgent]两个子任务均已完成，调用 done 结束规划" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m47" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="814" y="1496" as="sourcePoint" />
+            <mxPoint x="130" y="1496" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m47-l" connectable="0" parent="m47" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;47&lt;/b&gt; [ReActPlanningAgent]最终结果：北京明天（2026-12-26）晴转多云 -10℃~-2℃，表格链接已返回" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m48" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;html=1;strokeColor=#222222;strokeWidth=1.3;fontSize=12;fontColor=#111111;verticalAlign=middle;align=center;spacing=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="814" y="1524" as="sourcePoint" />
+            <mxPoint x="130" y="1524" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m48-l" connectable="0" parent="m48" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111111;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" value="&lt;b&gt;48&lt;/b&gt; 任务流程结束" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

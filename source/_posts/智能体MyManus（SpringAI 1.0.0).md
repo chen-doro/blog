@@ -12,13 +12,15 @@ description: 基于 Spring AI 1.0.0 的智能体 MyManus 实战：ReAct 循环�
 
 ![对话界面：ReActPlanningAgent 逐步思考并调度 AMAPAgent 与 HtmlDocAgent 生成路线页面](/images/my-manus/demo-result.png)
 
-- 天气表格：使用百度搜索北京明天的天气，由表格 Agent 生成可导出 Excel 的天气表格页面
+- 天气表格：使用百度搜索北京明天的天气，由表格 Agent 生成可导出 Excel 的天气表格页面；[下载 table.html](/blog/files/my-manus/table.html)
 
 ![表格页面：北京 2026 年 12 月 26 日天气预报，含天气概况与 24 小时逐时天气](/images/my-manus/demo-table.png)
 
-- 网页文档：基于路线数据生成可视化导航文档
+- 网页文档：基于路线数据生成可视化导航文档；[下载 htmldoc.html](/blog/files/my-manus/htmldoc.html)
 
 ![网页文档：北京天安门到颐和园驾车导航路线方案，含起点终点、总距离、预计耗时与分步导航指引](/images/my-manus/demo-htmldoc.png)
+
+- 时序图源文件：[百度搜索北京明天天气-表格总结-时序图.drawio](/blog/files/my-manus/百度搜索北京明天天气-表格总结-时序图.drawio)
 
 ## 实现流程
 
