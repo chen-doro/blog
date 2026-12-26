@@ -36,3 +36,66 @@
 .markdown-body .note-val {
   min-width: 0;
 }
+
+/* 代码块收起 / 展开 */
+.markdown-body figure.highlight .code-fold-body {
+  overflow: hidden;
+}
+
+.markdown-body figure.highlight.is-folded .code-fold-body {
+  max-height: 200px;
+  position: relative;
+}
+
+.markdown-body figure.highlight.is-folded .code-fold-body::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 72px;
+  background: linear-gradient(to bottom, rgba(246, 248, 250, 0), var(--highlight-bg-color, #f6f8fa));
+  pointer-events: none;
+}
+
+.markdown-body figure.highlight .code-fold-btn {
+  display: block;
+  width: 100%;
+  padding: 5px 0;
+  border: 0;
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 0 0 4px 4px;
+  background-color: var(--highlight-bg-color, #f6f8fa);
+  color: #8a8f98;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: color 0.2s ease-in-out;
+}
+
+.markdown-body figure.highlight .code-fold-btn:hover,
+.markdown-body figure.highlight .code-fold-btn:focus {
+  color: #1a73e8;
+}
+
+[data-user-color-scheme="dark"] .markdown-body figure.highlight .code-fold-btn {
+  color: #9aa0a6;
+}
+
+[data-user-color-scheme="dark"] .markdown-body figure.highlight .code-fold-btn:hover,
+[data-user-color-scheme="dark"] .markdown-body figure.highlight .code-fold-btn:focus {
+  color: #6ea8fe;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-user-color-scheme]) .markdown-body figure.highlight .code-fold-btn {
+    color: #9aa0a6;
+  }
+
+  :root:not([data-user-color-scheme]) .markdown-body figure.highlight .code-fold-btn:hover,
+  :root:not([data-user-color-scheme]) .markdown-body figure.highlight .code-fold-btn:focus {
+    color: #6ea8fe;
+  }
+}
