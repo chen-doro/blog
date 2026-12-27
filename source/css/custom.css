@@ -115,19 +115,21 @@
   }
 }
 
-/* 文章页布局：去掉左侧栏，正文列占 95%，整体居中 */
+/* 文章页布局：去掉左侧栏，整体居中 */
 @media (min-width: 992px) {
   .container-fluid.nopadding-x > .row.nomargin-x {
     justify-content: center;
+    column-gap: 1rem;
   }
 
   .container-fluid.nopadding-x > .row.nomargin-x > .side-col:first-child {
     display: none !important;
   }
 
+  /* 目录展开时：正文与右侧目录并排，合计占 95% 宽，互不遮挡 */
   .container-fluid.nopadding-x > .row.nomargin-x > .col-lg-8 {
-    flex: 0 0 95%;
-    max-width: 95%;
+    flex: 0 0 calc(95% - 17rem);
+    max-width: calc(95% - 17rem);
   }
 
   /* 去掉 Bootstrap .container 的 1140px 宽度上限，让正文卡片铺满加宽后的列 */
@@ -144,75 +146,100 @@
   }
 }
 
-/* 右侧悬浮目录与隐藏 / 显示按钮 */
+/* 右侧目录：展开时与正文并排，收起时缩为右侧边缘的箭头 */
 @media (min-width: 992px) {
-  /* 目录栏固定在视口右侧，收起时滑出屏幕右边 */
   .container-fluid.nopadding-x > .row.nomargin-x > .side-col:last-child {
-    position: fixed;
-    top: 50%;
-    right: 0;
-    width: 16rem;
-    max-width: 80vw;
+    flex: 0 0 16rem;
+    max-width: 16rem;
     padding: 0 !important;
-    transform: translate(0, -50%);
-    transition: transform 0.3s ease-in-out;
-    z-index: 100;
-  }
-
-  .container-fluid.nopadding-x > .row.nomargin-x > .side-col:last-child.toc-collapsed {
-    transform: translate(100%, -50%);
   }
 
   .container-fluid.nopadding-x > .row.nomargin-x > .side-col:last-child .sidebar {
-    position: static !important;
+    position: sticky !important;
+    top: 4rem;
     margin: 0 !important;
     padding: 1rem 1.25rem !important;
     max-height: 70vh;
     overflow-y: auto;
     background: var(--board-bg-color);
     border: 1px solid var(--line-color);
-    border-right: 0;
-    border-radius: 0.5rem 0 0 0.5rem;
+    border-radius: 0.5rem;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
   }
 
   .container-fluid.nopadding-x > .row.nomargin-x > .side-col:last-child #toc .toc-body {
     max-height: none;
+    overflow-y: visible;
+  }
+
+  #toc .toc-header {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
   }
 
   .toc-toggle-btn {
     display: none;
-    position: fixed;
-    top: 50%;
-    right: 16rem;
-    transform: translateY(-50%);
-    z-index: 101;
-    padding: 0.65rem 0.35rem;
+    flex: 0 0 auto;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
     border: 1px solid var(--line-color);
-    border-right: 0;
-    border-radius: 6px 0 0 6px;
-    background: var(--board-bg-color);
+    border-radius: 4px;
+    background: transparent;
     color: var(--text-color);
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     line-height: 1;
-    letter-spacing: 0.15em;
-    writing-mode: vertical-rl;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    transition: right 0.3s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+    transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out;
   }
 
   .toc-toggle-btn.is-ready {
-    display: inline-block;
-  }
-
-  .toc-toggle-btn.is-collapsed {
-    right: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .toc-toggle-btn:hover,
   .toc-toggle-btn:focus {
     color: var(--link-hover-color);
     border-color: var(--link-hover-color);
+  }
+
+  /* 收起状态：目录缩为贴在右侧边缘的箭头，正文恢复 95% 宽 */
+  body.toc-collapsed .container-fluid.nopadding-x > .row.nomargin-x > .col-lg-8 {
+    flex: 0 0 95%;
+    max-width: 95%;
+  }
+
+  body.toc-collapsed .container-fluid.nopadding-x > .row.nomargin-x > .side-col:last-child {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    flex: none;
+    width: 2.5rem;
+    max-width: 2.5rem;
+    transform: translateY(-50%);
+    z-index: 100;
+  }
+
+  body.toc-collapsed .container-fluid.nopadding-x > .row.nomargin-x > .side-col:last-child .sidebar {
+    position: static !important;
+    padding: 0.35rem !important;
+    max-height: none;
+    overflow: visible;
+    border-right: 0;
+    border-radius: 0.5rem 0 0 0.5rem;
+  }
+
+  body.toc-collapsed #toc .toc-header {
+    margin: 0;
+    justify-content: center;
+  }
+
+  body.toc-collapsed #toc .toc-header > i,
+  body.toc-collapsed #toc .toc-header > span,
+  body.toc-collapsed #toc .toc-body {
+    display: none;
   }
 }

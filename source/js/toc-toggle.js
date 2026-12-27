@@ -1,4 +1,4 @@
-/* 右侧悬浮目录：隐藏 / 显示按钮（点击将目录收起到右侧边缘） */
+/* 右侧目录：箭头按钮放在「目录」左侧，点击将目录收起到右侧边缘 / 再展开 */
 
 (function () {
   'use strict';
@@ -8,18 +8,19 @@
   function init() {
     var toc = document.getElementById('toc');
     if (!toc) return;
-    var panel = toc.closest('.side-col') || toc.parentNode;
-    if (document.querySelector('.toc-toggle-btn')) return;
+    var header = toc.querySelector('.toc-header');
+    if (!header || header.querySelector('.toc-toggle-btn')) return;
 
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'toc-toggle-btn';
-    document.body.appendChild(btn);
 
     function apply(collapsed) {
-      panel.classList.toggle('toc-collapsed', collapsed);
+      document.body.classList.toggle('toc-collapsed', collapsed);
       btn.classList.toggle('is-collapsed', collapsed);
-      btn.textContent = collapsed ? '显示目录' : '隐藏目录';
+      btn.textContent = collapsed ? '←' : '→';
+      btn.title = collapsed ? '显示目录' : '隐藏目录';
+      btn.setAttribute('aria-label', collapsed ? '显示目录' : '隐藏目录');
       btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
     }
 
@@ -32,7 +33,7 @@
     apply(saved === '1');
 
     btn.addEventListener('click', function () {
-      var collapsed = !panel.classList.contains('toc-collapsed');
+      var collapsed = !document.body.classList.contains('toc-collapsed');
       apply(collapsed);
       try {
         window.localStorage.setItem(STORAGE_KEY, collapsed ? '1' : '0');
@@ -40,6 +41,8 @@
         // 忽略存储异常
       }
     });
+
+    header.insertBefore(btn, header.firstChild);
 
     // 目录内容由 tocbot 异步生成，有内容后再显示按钮
     function syncVisibility() {
