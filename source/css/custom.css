@@ -136,6 +136,14 @@
   }
 }
 
+/* 减小正文内容与卡片边框之间的左右留白 */
+@media (min-width: 768px) {
+  .post-content {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
 /* 右侧悬浮目录与隐藏 / 显示按钮 */
 @media (min-width: 992px) {
   /* 目录栏固定在视口右侧，收起时滑出屏幕右边 */
