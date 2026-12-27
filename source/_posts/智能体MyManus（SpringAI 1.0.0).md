@@ -3394,10 +3394,10 @@ agent.solveTask(rawInput)                                                       
         │     ├─ actionRegistry.put(def.name(), ...)                                     // 注册动作执行函数 ②
         │     ├─ this.toolSchema = jsonObject.toString()                                 // 把 generateNext 的定义写回 toolSchema ③
         │     └─ this.refreshToolDefinition()                                            // 刷新工具定义（Tool：AgentOutput） ④
-        ├─ this.addInitInput(inputList, task)                                            // 将当前任务加入到列表中
+        ├─ this.addInitInput(inputList, task)                                            // 将当前任务加入到列表中 ⑥
         │ ├─ SystemMessage(promptPlanningSystem)                                         // 规划系统提示词
         │ ├─ UserMessage(promptPlanningUserTask)                                         // 最终任务目标 + 可选 Agent 列表 ⑤
-        │ └─ UserMessage("[你的历史记忆从此处开始]")                                     // 历史记忆起点 ⑥
+        │ └─ UserMessage("[你的历史记忆从此处开始]")                                     // 历史记忆起点
         ├─ var tokenCount = new AtomicLong(0L)                                           // token 计数器
         │ this.agentStop = false                                                         // 停止标识
         │ this.reActConfig: maxStep = 100                                                // 最大步数
@@ -3431,7 +3431,7 @@ agent.solveTask(rawInput)                                                       
     └─ finally { this.solving = false; }                                                 // BaseAgent：复位处理中标记
 ```
 
-- 该 UserMessage 的完整内容：
+- 该 UserMessage 的完整内容（对应 ⑤）：
 
 ```text
 content='你的最终任务目标是: """使用百度搜索北京明天的天气，使用图表进行总结"""
@@ -3440,7 +3440,7 @@ content='你的最终任务目标是: """使用百度搜索北京明天的天气
 '
 ```
 
-- 当前状态 UserMessage 的完整内容：
+- 当前状态 UserMessage 的完整内容（对应 ⑦）：
 
 ```text
 UserMessage{content='[任务历史记忆到此结束]
@@ -3598,7 +3598,7 @@ while (!this.agentStop && this.currentStep <= this.reActConfig.getMaxStep())    
 │   └─ StrUtil.format(promptPlanningStatus, params)                                   // 渲染规划 Agent 当前状态 ⑫
 ```
 
-- 页面状态 UserMessage 的完整内容：
+- 页面状态 UserMessage 的完整内容（对应 ④）：
 
 ```text
 UserMessage{content='[任务历史记忆到此结束]
