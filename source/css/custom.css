@@ -136,33 +136,75 @@
   }
 }
 
-/* 目录标题栏与隐藏 / 显示按钮 */
-#toc .toc-header {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
+/* 右侧悬浮目录与隐藏 / 显示按钮 */
+@media (min-width: 992px) {
+  /* 目录栏固定在视口右侧，收起时滑出屏幕右边 */
+  .container-fluid.nopadding-x > .row.nomargin-x > .side-col:last-child {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    width: 16rem;
+    max-width: 80vw;
+    padding: 0 !important;
+    transform: translate(0, -50%);
+    transition: transform 0.3s ease-in-out;
+    z-index: 100;
+  }
 
-#toc .toc-header .toc-toggle-btn {
-  margin-left: auto;
-  padding: 0.1rem 0.45rem;
-  border: 1px solid var(--line-color);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--text-color);
-  font-size: 0.8rem;
-  font-weight: normal;
-  line-height: 1.4;
-  cursor: pointer;
-  transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out;
-}
+  .container-fluid.nopadding-x > .row.nomargin-x > .side-col:last-child.toc-collapsed {
+    transform: translate(100%, -50%);
+  }
 
-#toc .toc-header .toc-toggle-btn:hover,
-#toc .toc-header .toc-toggle-btn:focus {
-  color: var(--link-hover-color);
-  border-color: var(--link-hover-color);
-}
+  .container-fluid.nopadding-x > .row.nomargin-x > .side-col:last-child .sidebar {
+    position: static !important;
+    margin: 0 !important;
+    padding: 1rem 1.25rem !important;
+    max-height: 70vh;
+    overflow-y: auto;
+    background: var(--board-bg-color);
+    border: 1px solid var(--line-color);
+    border-right: 0;
+    border-radius: 0.5rem 0 0 0.5rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  }
 
-#toc.toc-hidden .toc-body {
-  display: none;
+  .container-fluid.nopadding-x > .row.nomargin-x > .side-col:last-child #toc .toc-body {
+    max-height: none;
+  }
+
+  .toc-toggle-btn {
+    display: none;
+    position: fixed;
+    top: 50%;
+    right: 16rem;
+    transform: translateY(-50%);
+    z-index: 101;
+    padding: 0.65rem 0.35rem;
+    border: 1px solid var(--line-color);
+    border-right: 0;
+    border-radius: 6px 0 0 6px;
+    background: var(--board-bg-color);
+    color: var(--text-color);
+    font-size: 0.85rem;
+    line-height: 1;
+    letter-spacing: 0.15em;
+    writing-mode: vertical-rl;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: right 0.3s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+  }
+
+  .toc-toggle-btn.is-ready {
+    display: inline-block;
+  }
+
+  .toc-toggle-btn.is-collapsed {
+    right: 0;
+  }
+
+  .toc-toggle-btn:hover,
+  .toc-toggle-btn:focus {
+    color: var(--link-hover-color);
+    border-color: var(--link-hover-color);
+  }
 }
