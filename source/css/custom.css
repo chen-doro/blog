@@ -91,3 +91,26 @@
     color: #6ea8fe;
   }
 }
+
+/* 调用链代码块中的截图序号：可点击查看图片 */
+.markdown-body figure.highlight .code-shot-link {
+  color: #1a73e8;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.markdown-body figure.highlight .code-shot-link:hover,
+.markdown-body figure.highlight .code-shot-link:focus {
+  text-decoration: underline;
+}
+
+[data-user-color-scheme="dark"] .markdown-body figure.highlight .code-shot-link {
+  color: #6ea8fe;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-user-color-scheme]) .markdown-body figure.highlight .code-shot-link {
+    color: #6ea8fe;
+  }
+}
