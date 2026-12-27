@@ -135,3 +135,34 @@
     max-width: none;
   }
 }
+
+/* 目录标题栏与隐藏 / 显示按钮 */
+#toc .toc-header {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+#toc .toc-header .toc-toggle-btn {
+  margin-left: auto;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--line-color);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-color);
+  font-size: 0.8rem;
+  font-weight: normal;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+
+#toc .toc-header .toc-toggle-btn:hover,
+#toc .toc-header .toc-toggle-btn:focus {
+  color: var(--link-hover-color);
+  border-color: var(--link-hover-color);
+}
+
+#toc.toc-hidden .toc-body {
+  display: none;
+}
