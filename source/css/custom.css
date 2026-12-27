@@ -114,3 +114,24 @@
     color: #6ea8fe;
   }
 }
+
+/* 文章页布局：去掉左侧栏，正文列加宽，与右侧目录一起整体居中 */
+@media (min-width: 992px) {
+  .container-fluid.nopadding-x > .row.nomargin-x {
+    justify-content: center;
+  }
+
+  .container-fluid.nopadding-x > .row.nomargin-x > .side-col:first-child {
+    display: none !important;
+  }
+
+  .container-fluid.nopadding-x > .row.nomargin-x > .col-lg-8 {
+    flex: 0 0 75%;
+    max-width: 75%;
+  }
+
+  /* 去掉 Bootstrap .container 的 1140px 宽度上限，让正文卡片铺满加宽后的列 */
+  #board-ctn {
+    max-width: none;
+  }
+}
